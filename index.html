@@ -223,6 +223,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.015
   box-shadow: 0 18px 34px -26px rgba(0, 0, 0, .85);
 }
 .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.phone a { display: block; width: 100%; height: 100%; -webkit-tap-highlight-color: transparent; }
 .phone--empty {
   border-style: dashed;
   border-color: color-mix(in srgb, var(--ink) 26%, transparent);
@@ -239,10 +240,37 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.015
 @media (max-width: 900px) {
   .app { grid-template-columns: 1fr; }
   .phone { width: 128px; }
+  .shots { flex-wrap: wrap; }
+  .shots--three .phone { width: 108px; }
 }
 @media (max-width: 420px) {
   .phone { width: 104px; }
   .shots { gap: 10px; }
+  .shots--three .phone { width: 88px; }
+}
+
+/* ---------- screenshot viewer ---------- */
+.lightbox {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 7, 6, .94);
+  padding: 22px 16px;
+  overscroll-behavior: contain;
+}
+.lightbox[hidden] { display: none; }
+.lightbox img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto;
+  object-fit: contain;
+  border-radius: 14px; border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .9);
+}
+.lightbox__close {
+  position: absolute; top: 10px; right: 10px;
+  width: 44px; height: 44px; border-radius: 999px;
+  display: grid; place-items: center;
+  font-size: 24px; line-height: 1; color: #fff;
+  background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .26);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 
 /* ---------- background ---------- */
@@ -348,8 +376,8 @@ footer {
           <div class="app__links"><a class="btn btn--solid" href="https://apps.apple.com/us/app/soundify-ai-song-maker/id6730116017">App Store</a></div>
         </div>
         <div class="shots">
-          <figure class="phone"><img src="assets/img/soundify-01.jpg" alt="Soundify screenshot: the home screen"></figure>
-          <figure class="phone"><img src="assets/img/soundify-02.jpg" alt="Soundify screenshot: creating a song"></figure>
+          <figure class="phone"><a class="shot" href="assets/img/soundify-01.jpg"><img src="assets/img/soundify-01.jpg" alt="Soundify screenshot: the home screen"></a></figure>
+          <figure class="phone"><a class="shot" href="assets/img/soundify-02.jpg"><img src="assets/img/soundify-02.jpg" alt="Soundify screenshot: creating a song"></a></figure>
         </div>
       </article>
 
@@ -369,8 +397,8 @@ footer {
           <div class="app__links"><a class="btn btn--solid" href="https://apps.apple.com/us/app/mindloom-ai-mind-map/id6749821260">App Store</a></div>
         </div>
         <div class="shots">
-          <figure class="phone"><img src="assets/img/mindloom-01.jpg" alt="Mindloom screenshot: a mind map"></figure>
-          <figure class="phone"><img src="assets/img/mindloom-02.jpg" alt="Mindloom screenshot: the home screen"></figure>
+          <figure class="phone"><a class="shot" href="assets/img/mindloom-01.jpg"><img src="assets/img/mindloom-01.jpg" alt="Mindloom screenshot: a mind map"></a></figure>
+          <figure class="phone"><a class="shot" href="assets/img/mindloom-02.jpg"><img src="assets/img/mindloom-02.jpg" alt="Mindloom screenshot: the home screen"></a></figure>
         </div>
       </article>
 
@@ -389,8 +417,8 @@ footer {
           <ul class="tags"><li>FlutterFlow</li><li>Dart</li><li>Video APIs</li></ul>
         </div>
         <div class="shots">
-          <figure class="phone"><img src="assets/img/elfwatch-01.jpg" alt="Elf Watch screenshot: the December magic calendar"></figure>
-          <figure class="phone"><img src="assets/img/elfwatch-02.jpg" alt="Elf Watch screenshot: the magic gallery"></figure>
+          <figure class="phone"><a class="shot" href="assets/img/elfwatch-01.jpg"><img src="assets/img/elfwatch-01.jpg" alt="Elf Watch screenshot: the December magic calendar"></a></figure>
+          <figure class="phone"><a class="shot" href="assets/img/elfwatch-02.jpg"><img src="assets/img/elfwatch-02.jpg" alt="Elf Watch screenshot: the magic gallery"></a></figure>
         </div>
       </article>
 
@@ -409,8 +437,8 @@ footer {
           <ul class="tags"><li>FlutterFlow</li><li>Dart</li></ul>
         </div>
         <div class="shots">
-          <figure class="phone"><img src="assets/img/interior-01.jpg" alt="Interior AI screenshot: the design screen"></figure>
-          <figure class="phone"><img src="assets/img/interior-02.jpg" alt="Interior AI screenshot: a redesign result"></figure>
+          <figure class="phone"><a class="shot" href="assets/img/interior-01.jpg"><img src="assets/img/interior-01.jpg" alt="Interior AI screenshot: the design screen"></a></figure>
+          <figure class="phone"><a class="shot" href="assets/img/interior-02.jpg"><img src="assets/img/interior-02.jpg" alt="Interior AI screenshot: a redesign result"></a></figure>
         </div>
       </article>
 
@@ -428,8 +456,10 @@ footer {
           </p>
           <ul class="tags"><li>Swift</li><li>Claude Code</li></ul>
         </div>
-        <div class="shots">
-          <figure class="phone"><img src="assets/img/c25k-01.jpg" alt="C25K v2 screenshot: a run in progress"></figure>
+        <div class="shots shots--three">
+          <figure class="phone"><a class="shot" href="assets/img/c25k-02.jpg"><img src="assets/img/c25k-02.jpg" alt="C25K v2 screenshot: the home screen at week 4"></a></figure>
+          <figure class="phone"><a class="shot" href="assets/img/c25k-01.jpg"><img src="assets/img/c25k-01.jpg" alt="C25K v2 screenshot: a run in progress"></a></figure>
+          <figure class="phone"><a class="shot" href="assets/img/c25k-03.jpg"><img src="assets/img/c25k-03.jpg" alt="C25K v2 screenshot: the sign-in screen"></a></figure>
         </div>
       </article>
 
@@ -447,8 +477,8 @@ footer {
           </p>
         </div>
         <div class="shots">
-          <figure class="phone"><img src="assets/img/mediplan-01.jpg" alt="MediPlan screenshot: the Ask Medi screen"></figure>
-          <figure class="phone"><img src="assets/img/mediplan-02.jpg" alt="MediPlan screenshot: the Medi chat"></figure>
+          <figure class="phone"><a class="shot" href="assets/img/mediplan-01.jpg"><img src="assets/img/mediplan-01.jpg" alt="MediPlan screenshot: the Ask Medi screen"></a></figure>
+          <figure class="phone"><a class="shot" href="assets/img/mediplan-02.jpg"><img src="assets/img/mediplan-02.jpg" alt="MediPlan screenshot: the Medi chat"></a></figure>
         </div>
       </article>
 
@@ -466,8 +496,8 @@ footer {
           </p>
         </div>
         <div class="shots">
-          <figure class="phone"><img src="assets/img/narrated-01.jpg" alt="Narra screenshot: a book page"></figure>
-          <figure class="phone"><img src="assets/img/narrated-02.jpg" alt="Narra screenshot: the audiobook player"></figure>
+          <figure class="phone"><a class="shot" href="assets/img/narrated-01.jpg"><img src="assets/img/narrated-01.jpg" alt="Narra screenshot: a book page"></a></figure>
+          <figure class="phone"><a class="shot" href="assets/img/narrated-02.jpg"><img src="assets/img/narrated-02.jpg" alt="Narra screenshot: the audiobook player"></a></figure>
         </div>
       </article>
 
@@ -563,5 +593,53 @@ footer {
   <span>Aya Hany · 2026</span>
   <span>One HTML file, no build step.</span>
 </footer>
+
+<div class="lightbox" id="shotviewer" hidden role="dialog" aria-modal="true" aria-label="Screenshot">
+  <button class="lightbox__close" type="button" aria-label="Close">&times;</button>
+  <img alt="">
+</div>
+
+<script>
+(function () {
+  var box = document.getElementById('shotviewer');
+  if (!box) return;
+  var big = box.querySelector('img');
+  var closeBtn = box.querySelector('.lightbox__close');
+  var lastFocus = null;
+
+  function open(link) {
+    var thumb = link.querySelector('img');
+    big.src = link.getAttribute('href');
+    big.alt = thumb ? thumb.alt : '';
+    lastFocus = link;
+    box.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function close() {
+    box.hidden = true;
+    big.removeAttribute('src');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.shots a.shot'), function (link) {
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      open(link);
+    });
+  });
+
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !box.hidden) close();
+  });
+})();
+</script>
 </body>
 </html>
